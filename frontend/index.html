@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Financiero | Iniciar sesión</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-header">
+
+                <div class="logo">
+                    <span>CF</span>
+                </div>
+
+                <h1>Control Financiero</h1>
+
+                <p>
+                    Sistema de Control Financiero
+                    y Cuotas de Asociación
+                </p>
+
+            </div>
+
+            <form id="form-login">
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Ingresa tu contraseña"
+                        required
+                    >
+                </div>
+
+                <div id="mensaje" class="mensaje" role="alert"></div>
+
+                <button type="submit" id="btn-login">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>Acceso exclusivo para administradores y miembros.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

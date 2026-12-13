@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel administrativo | Control Financiero</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="logo">CF</div>
+                <div>
+                    <h2>Control Financiero</h2>
+                    <span>Panel administrativo</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="menu-label">GENERAL</p>
+
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <p class="menu-label">ADMINISTRACIÓN</p>
+
+                <a href="#seccion-miembros" id="link-miembros">Miembros</a>
+
+                <a href="#" class="nav-link">
+                    <span>▤</span> Cargos y cuotas
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>＄</span> Pagos
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>↗</span> Egresos
+                </a>
+
+                <p class="menu-label">FINANZAS</p>
+
+                <a href="#" class="nav-link">
+                    <span>▥</span> Reportes
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span>▣</span> Corte de caja
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="btn-logout" class="logout-button">
+                    ↪ Cerrar sesión
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="admin-main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Resumen general de la asociación</p>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div>
+                        <strong id="nombre-admin">Administrador</strong>
+                        <span>ADMINISTRADOR</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <h2>¡Bienvenido al sistema!</h2>
+                    <p>Este es el resumen financiero de tu asociación.</p>
+                </div>
+            </section>
+
+            <!-- INDICADORES FINANCIEROS -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">＄</div>
+                    <div>
+                        <p>Ingresos acumulados</p>
+                        <h3 id="total-ingresos">$0.00</h3>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">↗</div>
+                    <div>
+                        <p>Egresos acumulados</p>
+                        <h3 id="total-egresos">$0.00</h3>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">▥</div>
+                    <div>
+                        <p>Balance general</p>
+                        <h3 id="balance-general">$0.00</h3>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <p>Cargos pendientes</p>
+                        <h3 id="cargos-pendientes">0</h3>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <article class="content-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Resumen financiero</h3>
+                            <p>Actividad general de la asociación</p>
+                        </div>
+                    </div>
+
+                    <div id="resumen-financiero" class="empty-state">
+                        Los indicadores financieros aparecerán aquí.
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Actividad del mes</h3>
+                            <p>Ingresos y egresos registrados</p>
+                        </div>
+                    </div>
+
+                    <div class="monthly-summary">
+                        <div>
+                            <span>Ingresos del mes</span>
+                            <strong id="ingresos-mes">$0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Egresos del mes</span>
+                            <strong id="egresos-mes">$0.00</strong>
+                        </div>
+                    </div>
+                </article>
+
+            </section>
+
+            <section id="seccion-miembros" class="contenido-seccion">
+
+    <div class="encabezado-seccion">
+        <div>
+            <h2>Administración de miembros</h2>
+            <p>Consulta y administra los miembros de la asociación.</p>
+        </div>
+
+        <button id="btn-nuevo-miembro" class="btn-primario">
+            + Nuevo miembro
+        </button>
+    </div>
+
+    <div class="tarjeta">
+        <div class="barra-herramientas">
+            <input
+                type="text"
+                id="buscar-miembro"
+                placeholder="Buscar por nombre o número de socio..."
+            >
+        </div>
+
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Número de socio</th>
+                        <th>Nombre completo</th>
+                        <th>Correo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-miembros">
+                    <tr>
+                        <td colspan="6">Cargando miembros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="mensaje-miembros"></p>
+    </div>
+
+</section>
+
+            <footer class="admin-footer">
+                Sistema de Control Financiero y Cuotas de Asociación
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
