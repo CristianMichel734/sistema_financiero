@@ -1,51 +1,64 @@
-
-const API_URL = "http://127.0.0.1:8000/api";
+/* ==========================================================
+   Inicio de sesión
+   ========================================================== */
 
 const formulario = document.getElementById("form-login");
 const mensaje = document.getElementById("mensaje");
 const botonLogin = document.getElementById("btn-login");
 
+// Si ya hay una sesión abierta, entra directo a su portal.
+(function redirigirSiHaySesion() {
+    const usuario = obtenerUsuario();
+
+    if (obtenerToken() && usuario) {
+        window.location.href = usuario.rol === "ADMIN" ? "admin.html" : "miembro.html";
+    }
+})();
+
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    mensaje.className = "mensaje";
-    mensaje.textContent = "";
+    mostrarMensaje(mensaje, "");
 
     const correo = document.getElementById("correo").value.trim();
     const password = document.getElementById("password").value;
+
+    if (!correo || !password) {
+        mostrarMensaje(mensaje, "Escribe tu correo y tu contraseña.", "error");
+        return;
+    }
 
     botonLogin.disabled = true;
     botonLogin.textContent = "Iniciando sesión...";
 
     try {
+        // El endpoint usa OAuth2PasswordRequestForm → formulario, no JSON
         const datosLogin = new URLSearchParams();
-
         datosLogin.append("username", correo);
         datosLogin.append("password", password);
 
-        const respuestaLogin = await fetch(`${API_URL}/auth/login`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: datosLogin
-        });
+        let respuestaLogin;
+
+        try {
+            respuestaLogin = await fetch(`${API_URL}/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: datosLogin
+            });
+        } catch {
+            throw new Error("No hay conexión con el servidor. ¿Está encendido el backend?");
+        }
 
         const resultadoLogin = await respuestaLogin.json();
 
         if (!respuestaLogin.ok) {
-            throw new Error(
-                resultadoLogin.detail || "Credenciales incorrectas."
-            );
+            throw new Error(textoDeError(resultadoLogin.detail, "Credenciales incorrectas."));
         }
 
         sessionStorage.setItem("access_token", resultadoLogin.access_token);
 
         const respuestaUsuario = await fetch(`${API_URL}/auth/me`, {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${resultadoLogin.access_token}`
-            }
+            headers: { "Authorization": `Bearer ${resultadoLogin.access_token}` }
         });
 
         const usuario = await respuestaUsuario.json();
@@ -58,25 +71,18 @@ formulario.addEventListener("submit", async (event) => {
 
         if (usuario.rol === "ADMIN") {
             window.location.href = "admin.html";
-
         } else if (usuario.rol === "MIEMBRO") {
             window.location.href = "miembro.html";
-
         } else {
             throw new Error("El usuario tiene un rol no reconocido.");
         }
 
     } catch (error) {
-        mensaje.textContent = typeof error.message === "string"
-            ? error.message
-            : "No fue posible iniciar sesión.";
-
-        mensaje.className = "mensaje error";
-
         sessionStorage.removeItem("access_token");
         sessionStorage.removeItem("usuario");
 
-    } finally {
+        mostrarMensaje(mensaje, error.message, "error");
+
         botonLogin.disabled = false;
         botonLogin.textContent = "Iniciar sesión";
     }

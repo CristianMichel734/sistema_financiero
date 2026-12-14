@@ -1,13 +1,123 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal del miembro</title>
+    <title>Mi estado de cuenta | Control Financiero</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body>
-    <h1>Portal del miembro</h1>
-    <p>Bienvenido al sistema financiero.</p>
+
+<div class="shell-miembro">
+
+    <header class="cabecera-miembro">
+        <div class="marca">
+            <div class="logo" aria-hidden="true">CF</div>
+            <div>
+                <strong>Control Financiero</strong>
+                <span>Portal del miembro</span>
+            </div>
+        </div>
+
+        <button type="button" id="btn-logout" class="btn btn-secundario">Cerrar sesión</button>
+    </header>
+
+    <section class="saludo">
+        <h1 id="saludo-nombre">Mi estado de cuenta</h1>
+        <p id="saludo-detalle">Consulta tus cuotas, cargos y pagos.</p>
+    </section>
+
+    <div id="mensaje-portal" class="mensaje" role="alert"></div>
+
+    <div class="cuadre" aria-label="Resumen de mi cuenta">
+        <div class="cuadre-item">
+            <span>Total de cargos</span>
+            <strong id="res-total">$0.00</strong>
+        </div>
+        <div class="cuadre-op" aria-hidden="true">−</div>
+        <div class="cuadre-item ingreso">
+            <span>Lo que he pagado</span>
+            <strong id="res-pagado">$0.00</strong>
+        </div>
+        <div class="cuadre-op" aria-hidden="true">=</div>
+        <div class="cuadre-item resultado">
+            <span>Saldo pendiente por liquidar</span>
+            <strong id="res-saldo">$0.00</strong>
+        </div>
+    </div>
+
+    <div class="dos-col" style="margin-bottom:20px">
+        <article class="panel">
+            <div class="panel-titulo"><h2>Mis cargos</h2></div>
+            <div class="barra-cartera" id="barra-cartera" role="img" aria-label="Estatus de mis cargos"></div>
+            <div class="leyenda">
+                <span><i class="punto" style="background:#d9a23e"></i>Pendientes <b id="n-pendientes">0</b></span>
+                <span><i class="punto" style="background:var(--azul)"></i>Parciales <b id="n-parciales">0</b></span>
+                <span><i class="punto" style="background:var(--verde)"></i>Liquidados <b id="n-liquidados">0</b></span>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-titulo"><h2>Mi cuenta</h2></div>
+            <div class="lista-datos">
+                <div><span>Número de socio</span><strong id="dato-socio">—</strong></div>
+                <div><span>Cuota mensual base</span><strong id="dato-cuota">—</strong></div>
+            </div>
+        </article>
+    </div>
+
+    <div class="pestanas" role="tablist">
+        <button type="button" role="tab" id="pestana-cargos" aria-selected="true" aria-controls="panel-cargos">Cargos</button>
+        <button type="button" role="tab" id="pestana-pagos" aria-selected="false" aria-controls="panel-pagos">Pagos realizados</button>
+    </div>
+
+    <section id="panel-cargos" class="panel" role="tabpanel">
+        <div class="filtros">
+            <div class="campo">
+                <label for="filtro-estatus">Estatus</label>
+                <select id="filtro-estatus">
+                    <option value="">Todos</option>
+                    <option value="PENDIENTE">Pendiente</option>
+                    <option value="PARCIAL">Parcial</option>
+                    <option value="LIQUIDADO">Liquidado</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="tabla-wrap">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Emitido</th>
+                        <th>Vence</th>
+                        <th class="num">Total</th>
+                        <th class="num">Pagado</th>
+                        <th class="num">Saldo</th>
+                        <th>Estatus</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cargos">
+                    <tr><td class="vacio" colspan="7">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="panel-pagos" class="panel" role="tabpanel" hidden>
+        <div id="lista-pagos">
+            <p class="mensaje info">Cargando...</p>
+        </div>
+    </section>
+
+</div>
+
+<script src="js/comun.js"></script>
+<script src="js/miembro.js"></script>
 </body>
 </html>

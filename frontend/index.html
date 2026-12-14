@@ -1,78 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control Financiero | Iniciar sesión</title>
+    <title>Iniciar sesión | Control Financiero</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="login">
 
     <main class="login-container">
-
         <section class="login-card">
 
             <div class="login-header">
-
-                <div class="logo">
-                    <span>CF</span>
-                </div>
-
+                <div class="logo" aria-hidden="true">CF</div>
                 <h1>Control Financiero</h1>
-
-                <p>
-                    Sistema de Control Financiero
-                    y Cuotas de Asociación
-                </p>
-
+                <p>Cuotas, pagos y cortes de caja de la asociación.</p>
             </div>
 
-            <form id="form-login">
+            <form id="form-login" novalidate>
 
-                <div class="form-group">
+                <div class="campo">
                     <label for="correo">Correo electrónico</label>
-
-                    <input
-                        type="email"
-                        id="correo"
-                        name="correo"
-                        placeholder="ejemplo@correo.com"
-                        required
-                    >
+                    <input type="email" id="correo" name="correo" autocomplete="username"
+                           placeholder="nombre@correo.com" required>
                 </div>
 
-                <div class="form-group">
+                <div class="campo">
                     <label for="password">Contraseña</label>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Ingresa tu contraseña"
-                        required
-                    >
+                    <input type="password" id="password" name="password" autocomplete="current-password"
+                           placeholder="Tu contraseña" required>
                 </div>
 
                 <div id="mensaje" class="mensaje" role="alert"></div>
 
-                <button type="submit" id="btn-login">
-                    Iniciar sesión
-                </button>
+                <button type="submit" id="btn-login" class="btn btn-bloque">Iniciar sesión</button>
 
             </form>
 
             <div class="login-footer">
-                <p>Acceso exclusivo para administradores y miembros.</p>
+                Acceso para administradores y miembros de la asociación.
             </div>
 
         </section>
-
     </main>
 
+    <script src="js/comun.js"></script>
     <script src="js/app.js"></script>
-
 </body>
 </html>

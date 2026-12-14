@@ -17,6 +17,7 @@ class UsuarioRespuesta(BaseModel):
     correo: EmailStr
     rol: str
     activo: bool
+    cuota_mensual_base: Optional[Decimal] = None
 
     model_config = ConfigDict(from_attributes=True)
 
