@@ -34,10 +34,7 @@
 
                 <a href="#seccion-miembros" id="link-miembros">Miembros</a>
 
-                <a href="#" class="nav-link">
-                    <span>▤</span> Cargos y cuotas
-                </a>
-
+<a href="#seccion-cargos" id="link-cargos">Cargos y cuotas</a>
                 <a href="#" class="nav-link">
                     <span>＄</span> Pagos
                 </a>
@@ -65,7 +62,6 @@
 
         </aside>
 
-        <!-- CONTENIDO PRINCIPAL -->
         <main class="admin-main">
 
             <header class="topbar">
@@ -90,7 +86,6 @@
                 </div>
             </section>
 
-            <!-- INDICADORES FINANCIEROS -->
             <section class="stats-grid">
 
                 <article class="stat-card">
@@ -172,6 +167,79 @@
             <h2>Administración de miembros</h2>
             <p>Consulta y administra los miembros de la asociación.</p>
         </div>
+        <div id="formulario-miembro" class="tarjeta formulario-miembro" hidden>
+
+    <h3 id="titulo-formulario-miembro">Registrar nuevo miembro</h3>
+
+    <form id="form-nuevo-miembro">
+        <input type="hidden" id="id-miembro-edicion">
+        <div class="grupo-formulario">
+            <label for="numero-socio">Número de socio</label>
+            <input
+                type="text"
+                id="numero-socio"
+                required
+                placeholder="Ej. IDS-004"
+            >
+        </div>
+
+        <div class="grupo-formulario">
+            <label for="nombre-completo">Nombre completo</label>
+            <input
+                type="text"
+                id="nombre-completo"
+                required
+                placeholder="Nombre del miembro"
+            >
+        </div>
+
+        <div class="grupo-formulario">
+            <label for="correo-miembro">Correo electrónico</label>
+            <input
+                type="email"
+                id="correo-miembro"
+                required
+                placeholder="correo@ejemplo.com"
+            >
+        </div>
+
+        <div class="grupo-formulario">
+            <label for="password-miembro">Contraseña</label>
+            <input
+                type="password"
+                id="password-miembro"
+                required
+                minlength="8"
+                placeholder="Mínimo 8 caracteres"
+            >
+        </div>
+
+        <div class="grupo-formulario">
+            <label for="cuota-mensual">Cuota mensual base</label>
+            <input
+                type="number"
+                id="cuota-mensual"
+                required
+                min="0"
+                step="0.01"
+                value="0"
+            >
+        </div>
+
+        <div class="acciones-formulario">
+            <button type="submit" class="btn-primario" id="btn-guardar-miembro">
+                Registrar miembro
+            </button>
+
+            <button type="button" id="btn-cancelar-miembro">
+                Cancelar
+            </button>
+        </div>
+
+        <p id="mensaje-formulario-miembro"></p>
+
+    </form>
+</div>
 
         <button id="btn-nuevo-miembro" class="btn-primario">
             + Nuevo miembro
@@ -212,6 +280,236 @@
     </div>
 
 </section>
+
+
+<section id="seccion-cargos" class="contenido-seccion">
+
+    <div class="encabezado-seccion">
+        <div>
+            <h2>Administración de cargos y cuotas</h2>
+            <p>Consulta y administra las obligaciones económicas de los miembros.</p>
+        </div>
+        <div class="formulario-cargo">
+    <h3>Crear nuevo cargo</h3>
+
+    <form id="formulario-cargo">
+
+        <div class="campo">
+            <label for="tipo-operacion-cargo">Tipo de operación</label>
+            <select id="tipo-operacion-cargo" required>
+                <option value="CUOTA_MENSUAL">Cuota mensual individual</option>
+                <option value="EXTRAORDINARIO">Cargo extraordinario individual</option>
+                <option value="MASIVO">Cargo extraordinario masivo</option>
+            </select>
+        </div>
+
+        <div class="campo" id="contenedor-miembro-cargo">
+            <label for="miembro-cargo">Miembro</label>
+            <select id="miembro-cargo" required>
+                <option value="">Selecciona un miembro</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="concepto-cargo">Concepto</label>
+            <input
+                type="text"
+                id="concepto-cargo"
+                placeholder="Ej. Cuota mensual"
+                required
+            >
+        </div>
+
+        <div id="campos-periodo-cargo">
+            <div class="campo">
+                <label for="periodo-mes-cargo">Mes</label>
+                <select id="periodo-mes-cargo">
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="periodo-anio-cargo">Año</label>
+                <input
+                    type="number"
+                    id="periodo-anio-cargo"
+                    min="2000"
+                    max="2100"
+                    value="2026"
+                >
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="monto-cargo">Monto ($)</label>
+            <input
+                type="number"
+                id="monto-cargo"
+                min="0.01"
+                step="0.01"
+                placeholder="0.00"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="fecha-emision-cargo">Fecha de emisión</label>
+            <input type="date" id="fecha-emision-cargo" required>
+        </div>
+
+        <div class="campo">
+            <label for="fecha-vencimiento-cargo">Fecha de vencimiento</label>
+            <input type="date" id="fecha-vencimiento-cargo" required>
+        </div>
+
+        <div id="mensaje-formulario-cargo" class="mensaje"></div>
+
+        <button type="submit" id="btn-guardar-cargo">
+            Crear cargo
+        </button>
+
+    </form>
+</div>
+
+
+<!-- SECCIÓN DE PAGOS -->
+<section id="seccion-pagos" class="seccion">
+
+    <div class="encabezado-seccion">
+        <h2>Registro de pagos</h2>
+        <p>Registra pagos y abonos de los miembros.</p>
+    </div>
+
+    <div class="formulario-pago">
+        <h3>Registrar nuevo pago</h3>
+
+        <form id="formulario-pago">
+
+            <div class="campo">
+                <label for="miembro-pago">Miembro</label>
+                <select id="miembro-pago" required>
+                    <option value="">Selecciona un miembro</option>
+                </select>
+            </div>
+
+            <div id="contenedor-cargos-pago">
+                <p>Selecciona un miembro para consultar sus cargos pendientes.</p>
+            </div>
+
+            <div class="campo">
+                <label for="metodo-pago">Método de pago</label>
+                <select id="metodo-pago" required>
+                    <option value="EFECTIVO">Efectivo</option>
+                    <option value="TRANSFERENCIA">Transferencia</option>
+                    <option value="TARJETA">Tarjeta</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="referencia-pago">Referencia</label>
+                <input
+                    type="text"
+                    id="referencia-pago"
+                    placeholder="Referencia o comprobante"
+                >
+            </div>
+
+            <div class="resumen-pago">
+                <span>Total a registrar:</span>
+                <strong id="total-pago">$0.00</strong>
+            </div>
+
+            <div id="mensaje-formulario-pago" class="mensaje"></div>
+
+            <button type="submit" id="btn-guardar-pago">
+                Registrar pago
+            </button>
+
+        </form>
+    </div>
+
+    <div class="tabla-contenedor">
+        <h3>Historial de pagos</h3>
+
+        <div id="mensaje-pagos" class="mensaje"></div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Miembro</th>
+                    <th>Fecha</th>
+                    <th>Método</th>
+                    <th>Referencia</th>
+                    <th>Total recibido</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-pagos">
+                <tr>
+                    <td colspan="6">Cargando pagos...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+        <button id="btn-nuevo-cargo" class="btn-primario">
+            + Nuevo cargo
+        </button>
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="barra-herramientas">
+            <input
+                type="text"
+                id="buscar-cargo"
+                placeholder="Buscar por concepto, miembro o estado..."
+            >
+        </div>
+
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Miembro</th>
+                        <th>Tipo</th>
+                        <th>Concepto</th>
+                        <th>Monto total</th>
+                        <th>Pagado</th>
+                        <th>Saldo pendiente</th>
+                        <th>Estado</th>
+                        <th>Vencimiento</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-cargos">
+                    <tr>
+                        <td colspan="9">Cargando cargos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="mensaje-cargos"></p>
+
+    </div>
+
+</section>
+
 
             <footer class="admin-footer">
                 Sistema de Control Financiero y Cuotas de Asociación
