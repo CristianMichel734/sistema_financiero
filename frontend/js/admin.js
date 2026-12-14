@@ -12,7 +12,7 @@ let listaMiembros = [];
 let listaCargos = [];
 let listaPagos = [];
 let miembrosCargados = false;
-let ultimoCorte = null;      // { desde, hasta } del último corte generado
+let ultimoCorte = null;      
 
 const $ = (id) => document.getElementById(id);
 
@@ -258,7 +258,6 @@ function conectarEventosMiembros() {
 
     $("form-nuevo-miembro").addEventListener("submit", guardarMiembro);
 
-    // Delegación: los botones de la tabla se crean dinámicamente
     $("tabla-miembros").addEventListener("click", (evento) => {
         const boton = evento.target.closest("button[data-accion]");
         if (!boton) return;
@@ -304,13 +303,11 @@ function editarMiembro(id) {
     $("nombre-completo").value = m.nombre_completo;
     $("correo-miembro").value = m.correo;
 
-    // El número de socio y la contraseña no se editan aquí
     $("campo-numero-socio").hidden = true;
     $("campo-password").hidden = true;
     $("numero-socio").required = false;
     $("password-miembro").required = false;
 
-    // Si el backend no devuelve la cuota, no la tocamos para no ponerla en 0
     const cuotaConocida = m.cuota_mensual_base !== undefined && m.cuota_mensual_base !== null;
     $("cuota-mensual").disabled = !cuotaConocida;
     $("cuota-mensual").value = cuotaConocida ? m.cuota_mensual_base : "";
@@ -544,7 +541,6 @@ function conectarEventosCargos() {
     $("periodo-mes-cargo").addEventListener("change", sugerirDatosCuota);
     $("periodo-anio-cargo").addEventListener("input", sugerirDatosCuota);
 
-    // Si la persona escribe a mano, dejamos de sugerir
     $("concepto-cargo").addEventListener("input", () => { $("concepto-cargo").dataset.manual = "1"; });
     $("monto-cargo").addEventListener("input", () => { $("monto-cargo").dataset.manual = "1"; });
 
@@ -635,7 +631,6 @@ function conectarEventosPagos() {
 
     $("formulario-pago").addEventListener("submit", guardarPago);
 
-    // Delegación para los botones "Liquidar" y los campos de abono
     $("contenedor-cargos-pago").addEventListener("click", (evento) => {
         const boton = evento.target.closest("button[data-liquidar]");
         if (!boton) return;
@@ -721,7 +716,6 @@ async function guardarPago(evento) {
         const monto = Number(input.value);
         if (!(monto > 0)) continue;
 
-        // Redondeo a centavos para evitar errores de coma flotante
         const saldo = Math.round(Number(input.dataset.saldo) * 100);
 
         if (Math.round(monto * 100) > saldo) {
@@ -898,7 +892,6 @@ async function guardarEgreso(evento) {
         concepto: $("concepto-egreso").value.trim(),
         categoria: $("categoria-egreso").value.trim(),
         monto,
-        // Nota: el backend nombra este campo "comprobante_erf"
         comprobante_erf: $("comprobante-egreso").value.trim() || null
     };
 

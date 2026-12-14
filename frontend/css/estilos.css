@@ -1,9 +1,3 @@
-/* ==========================================================
-   Control Financiero · Sistema de diseño
-   Una sola hoja para login, panel administrativo y portal
-   del miembro.
-   ========================================================== */
-
 :root {
     --tinta: #0e2a3f;
     --tinta-2: #17405c;
@@ -71,9 +65,6 @@ button, input, select { font: inherit; color: inherit; }
     letter-spacing: 0.02em;
 }
 
-/* ==========================================================
-   LOGIN
-   ========================================================== */
 body.login {
     display: grid;
     place-items: center;
@@ -104,9 +95,6 @@ body.login {
     font-size: 13px;
 }
 
-/* ==========================================================
-   FORMULARIOS (compartido)
-   ========================================================== */
 .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .campos .campo { margin-bottom: 0; }
 
@@ -144,7 +132,6 @@ body.login {
     margin-bottom: 18px;
 }
 
-/* ---------- Botones ---------- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -193,7 +180,6 @@ body.login {
 
 .acciones { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-/* ---------- Mensajes ---------- */
 .mensaje {
     min-height: 0;
     margin-bottom: 14px;
@@ -213,16 +199,12 @@ body.login {
 .mensaje.exito { color: var(--verde); background: var(--verde-claro); border-color: #b9dcd5; }
 .mensaje.info  { color: var(--azul); background: var(--azul-claro); border-color: #c4d6f1; }
 
-/* ==========================================================
-   LAYOUT DE LA APLICACIÓN
-   ========================================================== */
 .shell {
     display: grid;
     grid-template-columns: var(--ancho-menu) minmax(0, 1fr);
     min-height: 100vh;
 }
 
-/* ---------- Menú lateral ---------- */
 .menu {
     position: sticky;
     top: 0;
@@ -282,7 +264,6 @@ body.login {
 }
 .menu-pie .btn:hover { background: rgba(255, 255, 255, 0.08); }
 
-/* ---------- Zona principal ---------- */
 .principal { padding: 26px 36px 40px; min-width: 0; }
 
 .barra-superior {
@@ -320,7 +301,6 @@ body.login {
 .vista-cabecera h1 { font-size: 26px; color: var(--tinta); }
 .vista-cabecera p { color: var(--suave); margin-top: 4px; }
 
-/* ---------- Paneles ---------- */
 .panel {
     background: var(--blanco);
     border: 1px solid var(--linea);
@@ -345,7 +325,6 @@ body.login {
     background: #fbfdfd;
 }
 
-/* ---------- Herramientas de tabla ---------- */
 .buscador { margin-bottom: 14px; max-width: 420px; }
 
 .filtros {
@@ -405,7 +384,6 @@ body.login {
 .linea-detalle { display: block; font-size: 13px; color: var(--texto); }
 .linea-detalle + .linea-detalle { margin-top: 2px; }
 
-/* ---------- Indicadores de estado ---------- */
 .chip {
     display: inline-block;
     padding: 3px 10px;
@@ -424,9 +402,6 @@ body.login {
 .monto-ingreso { color: var(--verde); }
 .monto-egreso { color: var(--ladrillo); }
 
-/* ==========================================================
-   CUADRE (la ecuación contable): Ingresos − Egresos = Saldo
-   ========================================================== */
 .cuadre {
     display: grid;
     grid-template-columns: 1fr auto 1fr auto 1.25fr;
@@ -464,7 +439,6 @@ body.login {
     background: #fafcfd;
 }
 
-/* ---------- Dos columnas ---------- */
 .dos-col {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -484,7 +458,6 @@ body.login {
 .lista-datos span { color: var(--suave); }
 .lista-datos strong { font-variant-numeric: tabular-nums; text-align: right; }
 
-/* ---------- Barra de estado de la cartera ---------- */
 .barra-cartera {
     display: flex;
     height: 14px;
@@ -508,9 +481,6 @@ body.login {
     margin-right: 6px;
 }
 
-/* ==========================================================
-   REGISTRO DE PAGOS
-   ========================================================== */
 .cargo-pago {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 190px;
@@ -551,17 +521,11 @@ body.login {
 }
 .total-pago strong { font-size: 24px; font-variant-numeric: tabular-nums; }
 
-/* ==========================================================
-   CORTE DE CAJA
-   ========================================================== */
 .encabezado-corte { display: none; margin-bottom: 18px; }
 .encabezado-corte h2 { font-size: 20px; }
 
 .solo-impresion { display: none; }
 
-/* ==========================================================
-   PORTAL DEL MIEMBRO
-   ========================================================== */
 .shell-miembro { max-width: 1040px; margin: 0 auto; padding: 22px 24px 48px; }
 
 .cabecera-miembro {
@@ -606,9 +570,6 @@ body.login {
 .pago-historial ul { list-style: none; margin-top: 8px; font-size: 14px; color: var(--suave); }
 .pago-historial li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 
-/* ==========================================================
-   ADAPTABLE
-   ========================================================== */
 .boton-menu { display: none; }
 
 @media (max-width: 1100px) {
@@ -648,9 +609,6 @@ body.login {
     * { transition: none !important; }
 }
 
-/* ==========================================================
-   IMPRESIÓN (corte de caja / reportes → "Guardar como PDF")
-   ========================================================== */
 @media print {
     body { background: #fff; font-size: 12px; }
     .menu, .barra-superior, .no-imprimir, .filtros, .vista-cabecera { display: none !important; }

@@ -1,10 +1,4 @@
-/* ==========================================================
-   Utilidades compartidas por admin.js y miembro.js
-   ========================================================== */
-
 const API_URL = "http://127.0.0.1:8000/api";
-
-/* ---------- Sesión ---------- */
 
 function obtenerToken() {
     return sessionStorage.getItem("access_token");
@@ -24,10 +18,6 @@ function cerrarSesion() {
     window.location.href = "index.html";
 }
 
-/**
- * Verifica que haya sesión y que el rol coincida con la página.
- * Devuelve el usuario si todo está bien; si no, redirige y devuelve null.
- */
 function requerirSesion(rolEsperado) {
     const usuario = obtenerUsuario();
 
@@ -44,8 +34,6 @@ function requerirSesion(rolEsperado) {
     return usuario;
 }
 
-/* ---------- Llamadas a la API ---------- */
-
 function textoDeError(detalle, respaldo) {
     if (typeof detalle === "string") return detalle;
 
@@ -59,10 +47,6 @@ function textoDeError(detalle, respaldo) {
     return respaldo;
 }
 
-/**
- * Hace una petición autenticada y devuelve el JSON.
- * Cierra la sesión si el servidor responde 401 o 403.
- */
 async function api(ruta, { metodo = "GET", cuerpo = null } = {}) {
     const opciones = {
         method: metodo,
@@ -104,7 +88,6 @@ async function api(ruta, { metodo = "GET", cuerpo = null } = {}) {
     return datos;
 }
 
-/** Descarga un archivo (p. ej. Excel) enviando el token en la cabecera. */
 async function descargarArchivo(ruta, nombreArchivo) {
     let respuesta;
 
@@ -140,7 +123,6 @@ async function descargarArchivo(ruta, nombreArchivo) {
     URL.revokeObjectURL(url);
 }
 
-/* ---------- Formato ---------- */
 
 const formatoMoneda = new Intl.NumberFormat("es-MX", {
     style: "currency",
@@ -151,7 +133,6 @@ function moneda(valor) {
     return formatoMoneda.format(Number(valor || 0));
 }
 
-/** "2026-03-15" → "15/03/2026" (sin desfase de zona horaria). */
 function fechaCorta(valor) {
     if (!valor) return "—";
 
@@ -213,7 +194,6 @@ function chipEstatus(estatus) {
     return `<span class="chip chip-${esc(clave)}">${esc(ETIQUETA_ESTATUS[estatus] || estatus)}</span>`;
 }
 
-/** Un cargo está vencido si tiene saldo y su fecha límite ya pasó. */
 function estaVencido(cargo) {
     return Number(cargo.saldo_pendiente) > 0 &&
         !!cargo.fecha_vencimiento &&
@@ -229,8 +209,6 @@ function celdaVencimiento(cargo) {
         ? `${texto} <span class="chip chip-vencido">Vencido</span>`
         : texto;
 }
-
-/* ---------- Mensajes en pantalla ---------- */
 
 function mostrarMensaje(elemento, texto, tipo) {
     elemento.textContent = texto || "";

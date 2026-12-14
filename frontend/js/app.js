@@ -1,12 +1,7 @@
-/* ==========================================================
-   Inicio de sesión
-   ========================================================== */
-
 const formulario = document.getElementById("form-login");
 const mensaje = document.getElementById("mensaje");
 const botonLogin = document.getElementById("btn-login");
 
-// Si ya hay una sesión abierta, entra directo a su portal.
 (function redirigirSiHaySesion() {
     const usuario = obtenerUsuario();
 
@@ -32,7 +27,6 @@ formulario.addEventListener("submit", async (event) => {
     botonLogin.textContent = "Iniciando sesión...";
 
     try {
-        // El endpoint usa OAuth2PasswordRequestForm → formulario, no JSON
         const datosLogin = new URLSearchParams();
         datosLogin.append("username", correo);
         datosLogin.append("password", password);
